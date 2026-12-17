@@ -1,5 +1,6 @@
 export type Lang = "en" | "am" | "ar";
-export type L = { en: string; am: string };
+/** Translatable text. Arabic usually comes from ar.json; database content can carry its own `ar`. */
+export type L = { en: string; am: string; ar?: string };
 
 export interface NavChild { label: L; href: string; /** opens this sector in the industry explorer */ industry?: string }
 export interface NavItem { key: string; label: L; href: string; children?: NavChild[] }

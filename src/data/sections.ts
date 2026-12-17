@@ -298,6 +298,7 @@ export const academy = {
     sending: { en: "Sending…", am: "በመላክ ላይ…" } satisfies L,
     cancel: { en: "Cancel", am: "ሰርዝ" } satisfies L,
     success: { en: "Thank you. Your interest has been recorded.", am: "እናመሰግናለን። ፍላጎትዎ ተመዝግቧል።" } satisfies L,
+    privacy: { en: "We use these details only to contact you about this programme.", am: "እነዚህን መረጃዎች ስለዚህ ፕሮግራም እርስዎን ለማግኘት ብቻ እንጠቀማለን።" } satisfies L,
     demo: { en: "Demo: this form is not yet connected to the admissions system.", am: "ማሳያ፦ ይህ ቅጽ ገና ከምዝገባ ሥርዓቱ ጋር አልተገናኘም።" } satisfies L,
     nameError: { en: "Please enter your name.", am: "እባክዎ ስምዎን ያስገቡ።" } satisfies L,
     phoneError: { en: "Please enter a valid phone number.", am: "እባክዎ ትክክለኛ ስልክ ቁጥር ያስገቡ።" } satisfies L,

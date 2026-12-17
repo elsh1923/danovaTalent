@@ -6,6 +6,7 @@ import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { ArrowRight, Award, Check, Clock, Info, Loader2, X } from "lucide-react";
 import { academy, type ProgrammeKey } from "@/data/sections";
 import { EASE } from "@/lib/motion";
+import { supabaseConfigured } from "@/lib/supabase/env";
 import { useLang } from "./LanguageProvider";
 import { Eyebrow, MaskLines } from "./motion/primitives";
 import { deckle } from "./craft/Paper";
@@ -15,12 +16,13 @@ const FRAME = deckle(31, 6);
 type FormState = "closed" | "open" | "sending" | "done" | "error";
 
 export function AcademyExplorer() {
-  const { t, dir } = useLang();
+  const { t, dir, lang } = useLang();
   const [key, setKey] = useState<ProgrammeKey>("tvet");
   const [form, setForm] = useState<FormState>("closed");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState<{ name?: boolean; phone?: boolean }>({});
+  const [stored, setStored] = useState(false);
   const p = academy.programmes.find((x) => x.key === key)!;
   const idx = academy.programmes.findIndex((x) => x.key === key);
 
@@ -59,8 +61,10 @@ export function AcademyExplorer() {
     if (errs.name || errs.phone) return;
     setForm("sending");
     try {
-      const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, phone, programme: key }) });
+      const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, phone, programme: key, locale: lang }) });
       if (!res.ok) throw new Error();
+      const data = (await res.json()) as { demo?: boolean };
+      setStored(!data.demo);
       setForm("done");
       setName(""); setPhone("");
     } catch {
@@ -173,7 +177,7 @@ export function AcademyExplorer() {
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.45, ease: EASE }}
                     >
-                      <p className="flex items-center gap-2 text-xs font-semibold text-slate-600"><Info size={14} strokeWidth={SW} aria-hidden />{t(academy.form.demo)}</p>
+                      <p className="flex items-center gap-2 text-xs font-semibold text-slate-600"><Info size={14} strokeWidth={SW} aria-hidden />{t(supabaseConfigured ? academy.form.privacy : academy.form.demo)}</p>
                       <div className="mt-4 grid gap-4 sm:grid-cols-2">
                         <div>
                           <label htmlFor="acad-name" className="mb-1 block text-xs font-semibold text-slate-600">{t(academy.form.name)}</label>
@@ -204,7 +208,7 @@ export function AcademyExplorer() {
                       </motion.span>
                       <div>
                         <p className="font-semibold text-navy">{t(academy.form.success)}</p>
-                        <p className="mt-1 text-xs text-slate-600">{t(academy.form.demo)}</p>
+                        {!stored && <p className="mt-1 text-xs text-slate-600">{t(academy.form.demo)}</p>}
                       </div>
                     </motion.div>
                   )}

@@ -5,3 +5,7 @@ next-env.d.ts
 # secrets (Supabase keys etc.)
 .env
 .env*.local
+
+# build cache and local editor settings
+tsconfig.tsbuildinfo
+.claude/

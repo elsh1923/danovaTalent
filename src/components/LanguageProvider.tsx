@@ -14,7 +14,7 @@ const isLang = (v: unknown): v is Lang => v === "en" || v === "am" || v === "ar"
 /** Arabic copy lives in ar.json, keyed by the English string, so the bilingual data file stays readable. */
 function translate(v: L, lang: Lang): string {
   if (lang !== "ar") return v[lang];
-  const hit = ar[v.en];
+  const hit = v.ar || ar[v.en];
   if (hit === undefined && process.env.NODE_ENV !== "production") console.warn(`[i18n] Missing Arabic for: "${v.en}"`);
   return hit ?? v.en;
 }
