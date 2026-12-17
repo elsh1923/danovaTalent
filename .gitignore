@@ -1,0 +1,7 @@
+node_modules
+.next
+next-env.d.ts
+
+# secrets (Supabase keys etc.)
+.env
+.env*.local

@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #16315c;
+  --color-navy-900: #0f2444;
+  --color-gold: #c9972b;
+  --color-gold-600: #b88723;
+  --color-gold-300: #e6b954;
+  --color-ink: #1e293b;
+  --color-surface: #f8fafc;
+  --color-line: #e2e8f0;
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h, 110px) + 8px); }
+  html.lenis-on { scroll-behavior: auto; }
+  html.lenis-on body { overscroll-behavior: none; }
+
+  body {
+    background: #fff;
+    color: #1e293b;
+    font-family: var(--font-sans), "Segoe UI", var(--font-ethiopic), sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display), "Segoe UI", var(--font-ethiopic), sans-serif;
+    color: #16315c;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  h2, h3, h4 { font-weight: 600; }
+
+  p { max-width: 65ch; }
+
+  /* Amharic: generous line-height so Ethiopic glyphs never clip vertically */
+  :lang(am) body, body:lang(am) { line-height: 1.7; }
+  :lang(am) h1, :lang(am) h2, :lang(am) h3, :lang(am) h4 { line-height: 1.45 !important; letter-spacing: 0; }
+  :lang(am) p, :lang(am) li { line-height: 1.75; }
+  :lang(am) .btn { line-height: 1.5; }
+
+  /* Arabic: dedicated font first, no tracking (it breaks letter joining), taller lines for diacritics */
+  :lang(ar) body, body:lang(ar) { font-family: var(--font-arabic), var(--font-sans), "Segoe UI", sans-serif; line-height: 1.75; }
+  :lang(ar) h1, :lang(ar) h2, :lang(ar) h3, :lang(ar) h4, :lang(ar) .font-display {
+    font-family: var(--font-arabic), var(--font-display), "Segoe UI", sans-serif; line-height: 1.45 !important; font-weight: 700;
+  }
+  :lang(ar) * { letter-spacing: 0 !important; }
+  :lang(ar) p, :lang(ar) li { line-height: 1.8; }
+  :lang(ar) .btn { line-height: 1.5; }
+  /* The DANOVA wordmark stays Latin in every language */
+  .wordmark { font-family: var(--font-display), "Segoe UI", sans-serif !important; letter-spacing: 0.12em !important; }
+
+  :focus-visible { outline: 2px solid #c9972b; outline-offset: 2px; border-radius: 2px; }
+  .on-navy :focus-visible { outline-color: #e6b954; }
+
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  .eyebrow {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #16315c; display: inline-block; padding-bottom: 6px; border-bottom: 2px solid #c9972b;
+  }
+  .on-navy .eyebrow { color: #fff; }
+  :lang(am) .eyebrow, :lang(ar) .eyebrow { letter-spacing: 0.02em; text-transform: none; font-size: 0.8125rem; }
+
+  /* Numbers, phones, emails and licence IDs keep left-to-right order inside RTL text */
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+
+  /* Buttons: rounded, tactile, with a circular arrow badge (.btn-badge) */
+  .btn {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+    min-height: 48px; padding: 0.5rem 1.375rem; font-weight: 700; font-size: 0.9375rem; line-height: 1.2;
+    border-radius: 12px; border: 1px solid transparent; text-align: center; white-space: nowrap; isolation: isolate;
+    transition: background-position 500ms var(--ease-brand), background-color 250ms var(--ease-brand), color 250ms var(--ease-brand),
+      border-color 250ms var(--ease-brand), box-shadow 300ms var(--ease-brand), transform 160ms var(--ease-brand);
+  }
+  .btn:has(.btn-badge) { padding-inline-end: 0.5rem; }
+  .btn-badge {
+    display: inline-flex; width: 32px; height: 32px; flex: none; align-items: center; justify-content: center; border-radius: 999px;
+    transition: background-color 300ms var(--ease-brand), color 300ms var(--ease-brand), border-color 300ms var(--ease-brand);
+  }
+  .btn-badge svg { transition: transform 300ms var(--ease-brand); }
+  .btn:hover .btn-badge svg { transform: translateX(3px); }
+
+  /* Gold: brushed-metal gradient, navy text (never white on gold) */
+  .btn-gold {
+    color: #16315c; border-color: rgba(255, 236, 190, 0.55);
+    background-image: linear-gradient(120deg, #b07f22 0%, #c9972b 35%, #e6bd62 70%, #c9972b 100%);
+    background-size: 220% 100%; background-position: 0% 50%;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 24px -12px rgba(201, 151, 43, 0.75);
+  }
+  .btn-gold:hover { background-position: 100% 50%; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 14px 30px -12px rgba(201, 151, 43, 0.9); }
+  .btn-gold .btn-badge { background: rgba(22, 49, 92, 0.16); color: #16315c; }
+  .btn-gold:hover .btn-badge { background: #16315c; color: #e6b954; }
+
+  /* Navy: deep gradient for light backgrounds */
+  .btn-navy {
+    color: #fff; border-color: rgba(255, 255, 255, 0.12);
+    background-image: linear-gradient(135deg, #244a85 0%, #16315c 45%, #0f2444 100%);
+    background-size: 200% 100%; background-position: 0% 50%;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 24px -12px rgba(15, 36, 68, 0.7);
+  }
+  .btn-navy:hover { background-position: 100% 50%; }
+  .btn-navy .btn-badge, .btn-glass .btn-badge { border: 1.5px solid rgba(230, 185, 84, 0.75); color: #e6b954; }
+  .btn-navy:hover .btn-badge, .btn-glass:hover .btn-badge { background: #e6b954; border-color: #e6b954; color: #16315c; }
+
+  /* Glass: for navy backgrounds */
+  .btn-glass {
+    color: #fff; border-color: rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .btn-glass:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.4); }
+
+  .btn-ghost { background: #fff; color: #16315c; border-color: #e2e8f0; }
+  .btn-ghost:hover { border-color: #16315c; }
+
+  .container-x { max-width: 1320px; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .container-x { padding-inline: 2rem; } }
+
+  /* Clip-hidden (not pushed off-screen) so it never creates scroll overflow in RTL */
+  .skip-link { position: absolute; top: 0; inset-inline-start: 0; z-index: 100; background: #16315c; color: #fff; padding: 0.75rem 1rem; }
+  .skip-link:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .tx { transition: color 200ms var(--ease-brand), border-color 200ms var(--ease-brand), background-color 200ms var(--ease-brand); }
+
+  /* Tactile press for every primary action */
+  .btn-press:active { transform: scale(0.97); }
+
+  .carousel-btn {
+    display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center;
+    border: 1px solid #e2e8f0; color: #16315c; background: #fff;
+    transition: background-color 250ms var(--ease-brand), color 250ms var(--ease-brand), border-color 250ms var(--ease-brand), transform 160ms var(--ease-brand);
+  }
+  .carousel-btn:hover:not(:disabled) { background: #16315c; color: #fff; border-color: #16315c; }
+  .carousel-btn:active:not(:disabled) { transform: scale(0.94); }
+  .carousel-btn:disabled { opacity: 0.35; cursor: default; }
+
+  /* Carousel track starts aligned with the container and bleeds to the viewport edge */
+  .insights-track { padding-inline-start: max(1.25rem, calc((100vw - 1320px) / 2 + 1.25rem)); scroll-padding-inline-start: max(1.25rem, calc((100vw - 1320px) / 2 + 1.25rem)); }
+  @media (min-width: 768px) { .insights-track { padding-inline-start: max(2rem, calc((100vw - 1320px) / 2 + 2rem)); scroll-padding-inline-start: max(2rem, calc((100vw - 1320px) / 2 + 2rem)); } }
+
+  .skeleton { background: linear-gradient(90deg, #eef2f7 0%, #f8fafc 50%, #eef2f7 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+
+  .scroll-cue > span { animation: cue 2s var(--ease-brand) infinite; }
+
+  /* Storytelling: pinned version only where it can run well */
+  .story-pinned { display: none; }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .story-pinned { display: block; }
+    .story-vertical { display: none; }
+  }
+
+
+  /* ── Paper & grain ──────────────────────────────────────────────
+     Noise tiles are SVG data URIs: the browser rasterises them once and tiles them,
+     so the texture costs nothing while scrolling (no live filters or blend modes). */
+  .paper { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.086 0 0 0 0 0.19 0 0 0 0 0.36 0.32 0 0 0 -0.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .32' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.44 0 0 0 0 0.36 0 0 0 0 0.2 0.22 0 0 0 -0.09'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 220px 220px, 360px 360px; }
+  .paper-navy { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.3 0 0 0 -0.13'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 220px 220px; }
+  .torn-edge { filter: drop-shadow(0 -2px 2px rgba(15, 36, 68, 0.12)); }
+  .torn-edge.top-full { filter: drop-shadow(0 2px 2px rgba(15, 36, 68, 0.12)); }
+  .deckle { box-shadow: none; }
+
+  /* ── Tibeb stitching ────────────────────────────────────────── */
+  .tibeb path { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms var(--ease-brand); transition-delay: calc(var(--d, 0) * 1ms); }
+  .tibeb path.rail { transition-duration: 1400ms; }
+  .tibeb.drawn path { stroke-dashoffset: 0; }
+
+  .pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulse-ring 2.2s var(--ease-brand) infinite; }
+
+  /* Brand intro never flashes for returning visitors or reduced motion */
+  html.intro-seen .intro-overlay { display: none; }
+}
+
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes cue { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+  .tibeb path { transition-delay: 0ms !important; }
+}
+
+/* RTL: mirror directional arrows (the `scale` property composes with Tailwind v4's `translate`),
+   and reverse their hover nudge so they still move "forward". */
+[dir="rtl"] svg.lucide-arrow-right:not(.no-flip),
+[dir="rtl"] svg.lucide-arrow-up-right:not(.no-flip) { scale: -1 1; translate: calc(var(--tw-translate-x, 0) * -1) var(--tw-translate-y, 0); }
