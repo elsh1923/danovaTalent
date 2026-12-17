@@ -10,6 +10,7 @@ import { EmployerPipeline } from "@/components/EmployerPipeline";
 import { InsightsCarousel } from "@/components/InsightsCarousel";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Footer } from "@/components/Footer";
+import { HireTalentDialog } from "@/components/HireTalentDialog";
 import { WovenRibbon } from "@/components/craft/WovenRibbon";
 import { DestinationsMap } from "@/components/craft/DestinationsMap";
 
@@ -33,6 +34,7 @@ export default function Home() {
         <CtaBanner />
       </main>
       <Footer />
+      <HireTalentDialog />
     </>
   );
 }

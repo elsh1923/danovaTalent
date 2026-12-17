@@ -190,7 +190,7 @@ export function Navbar() {
               </Panel>
             </div>
 
-            <a href="#pipeline" className="btn btn-gold btn-press hidden min-h-[44px] rounded-[10px] px-5 md:inline-flex">{t(cta.hireTalent)}</a>
+            <a href="#hire" className="btn btn-gold btn-press hidden min-h-[44px] rounded-[10px] px-5 md:inline-flex">{t(cta.hireTalent)}</a>
 
             {/* Language ▾ */}
             <div className="relative hidden sm:block" onBlur={blurClose("lang")}>
@@ -297,7 +297,7 @@ export function Navbar() {
 
                   <motion.div className="mt-6 flex flex-col gap-3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, duration: 0.5, ease: EASE }}>
                     <a href="#industries" onClick={() => setDrawer(false)} className="btn btn-navy btn-press">{t(cta.findJobs)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span></a>
-                    <a href="#pipeline" onClick={() => setDrawer(false)} className="btn btn-gold btn-press">{t(cta.hireTalent)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span></a>
+                    <a href="#hire" onClick={() => setDrawer(false)} className="btn btn-gold btn-press">{t(cta.hireTalent)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span></a>
                   </motion.div>
 
                   <div className="mt-6 border-t border-line pt-5">

@@ -136,7 +136,7 @@ export function HeroSection() {
             <a href="#industries" className="btn btn-gold btn-press btn-arrow group/b">
               {t(cta.findJobs)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span>
 </a>
-            <a href="#pipeline" className="btn btn-navy btn-press group/b">
+            <a href="#hire" className="btn btn-navy btn-press group/b">
               {t(cta.hireTalent)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span>
 </a>
           </motion.div>

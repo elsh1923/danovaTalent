@@ -15,7 +15,7 @@ export function CtaBanner() {
         <div className="flex flex-col items-start gap-5 py-12 md:border-e md:border-line md:py-16 md:pe-12">
           <h2 className="text-2xl md:text-3xl">{t(a.q)}</h2>
           <p className="text-ink">{t(a.d)}</p>
-          <a href="#pipeline" className="btn btn-navy">{t(a.cta)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span>
+          <a href="#hire" className="btn btn-navy">{t(a.cta)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span>
 </a>
         </div>
         <div className="flex flex-col items-start gap-5 border-t border-line py-12 md:border-t-0 md:py-16 md:ps-12">

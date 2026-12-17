@@ -29,7 +29,7 @@ export function EmployerPipeline() {
           <MaskLines as="h2" id="pipe-title" className="mt-5 text-4xl leading-[1.08] !text-white md:text-5xl" lines={[t(pipeline.heading)]} />
           <Reveal delay={0.15}><p className="mt-6 max-w-[52ch] text-slate-200">{t(pipeline.lead)}</p></Reveal>
           <Reveal delay={0.25} className="mt-8 flex flex-wrap gap-3">
-            <a href="#contact" className="btn btn-gold btn-press group/b">
+            <a href="#hire" className="btn btn-gold btn-press group/b">
               {t(pipeline.cta)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span>
 </a>
             <a href="#credentials" className="btn btn-glass btn-press">{t(credentials.eyebrow)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span></a>
