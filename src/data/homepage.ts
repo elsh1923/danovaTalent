@@ -6,10 +6,8 @@ export interface NavChild { label: L; href: string; /** opens this sector in the
 export interface NavItem { key: string; label: L; href: string; children?: NavChild[] }
 
 export const company = {
-  name: "Danova Talent and Training PLC",
+  name: "Danova Talent and Training",
   short: "Danova",
-  tin: "0113143453",
-  vat: "44341191696",
   phone: "+251 910 305 150",
   phone2: "+251 978 059 898",
   email: "danovatalent@gmail.com",
@@ -18,7 +16,6 @@ export const company = {
 };
 
 export const utility = {
-  tin: { en: "TIN", am: "ቲን" } satisfies L,
   portals: [
     { label: { en: "Candidate Login", am: "የእጩ መግቢያ" } satisfies L, href: "#" },
     { label: { en: "Employer / Partner Login", am: "የአሠሪ / አጋር መግቢያ" } satisfies L, href: "#" },
@@ -57,7 +54,7 @@ export const findJobsMenu = {
 };
 
 export const cta = {
-  tagline: { en: "Talent & Training PLC", am: "Talent & Training PLC" } satisfies L,
+  tagline: { en: "Talent & Training", am: "Talent & Training" } satisfies L,
   findJobs: { en: "Find Jobs", am: "ሥራ ይፈልጉ" } satisfies L,
   hireTalent: { en: "Hire Talent", am: "ባለሙያ ይቅጠሩ" } satisfies L,
   menu: { en: "Menu", am: "ምናሌ" } satisfies L,
@@ -71,8 +68,6 @@ export const credentials = {
     { label: { en: "MoTRI Commercial Registration", am: "የንግድ ምዝገባ (MoTRI)" } satisfies L, value: "MT/AA/2/0065889/2019" },
     { label: { en: "Business License", am: "የንግድ ፈቃድ" } satisfies L, value: "MT/AA/14/673/50760502/2019" },
     { label: { en: "Ministry of Labor & Skills", am: "የሠራተኛና ክህሎት ሚኒስቴር" } satisfies L, value: { en: "Licensing compliance", am: "የፈቃድ ተገዢነት" } satisfies L },
-    { label: { en: "TIN", am: "ቲን" } satisfies L, value: "0113143453" },
-    { label: { en: "VAT Registration", am: "የተ.እ.ታ. ምዝገባ" } satisfies L, value: "44341191696" },
     { label: { en: "Ethical recruitment", am: "ሥነ ምግባራዊ ቅጥር" } satisfies L, value: { en: "Zero placement fees for overseas workers", am: "ለውጭ አገር ሠራተኞች ዜሮ የምደባ ክፍያ" } satisfies L },
   ] as { label: L; value: string | L }[],
   register: { en: "Company register", am: "የድርጅት መዝገብ" } satisfies L,
@@ -99,7 +94,7 @@ export const ctaBanner = {
 };
 
 export const footer = {
-  overview: { en: "Danova Talent and Training PLC provides foreign and domestic employment, TVET and pre-departure training, digital HR platforms and management consultancy from Addis Ababa.", am: "ዳኖቫ ታለንት ኤንድ ትሬኒንግ ኃ.የተ.የግ.ማ. ከአዲስ አበባ የውጭና የሀገር ውስጥ ቅጥር፣ የቴክኒክና ቅድመ ጉዞ ሥልጠና፣ ዲጂታል የሰው ሀብት መድረኮችንና የማኔጅመንት ማማከር አገልግሎት ይሰጣል።" } satisfies L,
+  overview: { en: "Danova Talent and Training provides foreign and domestic employment, TVET and pre-departure training, digital HR platforms and management consultancy from Addis Ababa.", am: "ዳኖቫ ታለንት ኤንድ ትሬኒንግ ከአዲስ አበባ የውጭና የሀገር ውስጥ ቅጥር፣ የቴክኒክና ቅድመ ጉዞ ሥልጠና፣ ዲጂታል የሰው ሀብት መድረኮችንና የማኔጅመንት ማማከር አገልግሎት ይሰጣል።" } satisfies L,
   officeTitle: { en: "Head office", am: "ዋና ቢሮ" } satisfies L,
   whatsapp: { en: "Phone / WhatsApp", am: "ስልክ / ዋትሳፕ" } satisfies L,
   columns: [
@@ -115,5 +110,5 @@ export const footer = {
     thanks: { en: "Thank you. Please check your inbox to confirm.", am: "እናመሰግናለን። ለማረጋገጥ የገቢ መልዕክት ሳጥንዎን ይመልከቱ።" } satisfies L,
     invalid: { en: "Enter a valid email address.", am: "ትክክለኛ ኢሜይል አድራሻ ያስገቡ።" } satisfies L,
   },
-  copyright: { en: "© 2026 Danova Talent and Training PLC. All rights reserved.", am: "© 2026 ዳኖቫ ታለንት ኤንድ ትሬኒንግ ኃ.የተ.የግ.ማ. መብቱ በህግ የተጠበቀ ነው።" } satisfies L,
+  copyright: { en: "© 2026 Danova Talent and Training. All rights reserved.", am: "© 2026 ዳኖቫ ታለንት ኤንድ ትሬኒንግ። መብቱ በህግ የተጠበቀ ነው።" } satisfies L,
 };

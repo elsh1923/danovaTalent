@@ -52,7 +52,7 @@ export function Logo({ inverted = false, compact = false }: { inverted?: boolean
       <BrandMark tone={inverted ? "dark" : "light"} size={compact ? 34 : 42} className={inverted ? "rounded-sm" : ""} />
       <span className="flex flex-col whitespace-nowrap leading-none">
         <span className={`wordmark font-display text-[1.375rem] font-bold leading-none ${inverted ? "!text-white" : "text-navy"}`}>DANOVA</span>
-        <span className={`wordmark mt-1.5 whitespace-nowrap text-[0.625rem] font-bold uppercase !tracking-[0.2em] ${inverted ? "text-gold-300" : "text-[#8A661B]"}`}>Talent &amp; Training PLC</span>
+        <span className={`wordmark mt-1.5 whitespace-nowrap text-[0.625rem] font-bold uppercase !tracking-[0.2em] ${inverted ? "text-gold-300" : "text-[#8A661B]"}`}>Talent &amp; Training</span>
       </span>
     </span>
   );

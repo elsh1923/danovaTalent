@@ -141,7 +141,7 @@ export function Navbar() {
         className={`paper relative border-b bg-[#F3F5F8] transition-[box-shadow,border-color] duration-300 ${compact ? "border-line shadow-[0_10px_28px_-20px_rgba(22,49,92,0.55)]" : "border-transparent"}`}
       >
         <div className={`container-x flex items-center justify-between gap-6 transition-[min-height] duration-300 ${compact ? "min-h-[66px]" : "min-h-[84px]"}`}>
-          <a href="#main" aria-label="Danova Talent and Training PLC — home" className="inline-flex shrink-0 items-center">
+          <a href="#main" aria-label="Danova Talent and Training — home" className="inline-flex shrink-0 items-center">
             <motion.span className="inline-flex origin-left rtl:origin-right" animate={{ scale: compact ? 0.92 : 1 }} transition={{ duration: 0.4, ease: EASE }}>
               <Logo />
             </motion.span>
@@ -313,7 +313,6 @@ export function Navbar() {
                       {utility.portals.map((p) => (
                         <a key={p.label.en} href={p.href} className="flex min-h-[44px] items-center text-slate-600 hover:text-navy">{t(p.label)}</a>
                       ))}
-                      <p className="tnum mt-2 text-xs text-slate-600">{t(utility.tin)}: <span className="ltr">{company.tin}</span></p>
                     </div>
                   </div>
                 </nav>

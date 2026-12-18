@@ -19,7 +19,7 @@ export function SiteHeader({ signedIn, back = true }: { signedIn: boolean; back?
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex h-[72px] max-w-[1200px] items-center gap-4 px-5 md:px-8">
-        <Link href="/" aria-label="Danova Talent and Training PLC — home" className="shrink-0"><Logo compact /></Link>
+        <Link href="/" aria-label="Danova Talent and Training — home" className="shrink-0"><Logo compact /></Link>
         {back && (
           <Link href="/#industries" className="ms-2 hidden min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-navy hover:bg-surface sm:inline-flex">
             <ArrowLeft size={16} aria-hidden className="rtl:-scale-x-100" /> {t(job.allJobs)}
@@ -48,7 +48,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-white">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-slate-600 md:px-8">
-        <span className="ltr">© {new Date().getFullYear()} Danova Talent and Training PLC</span>
+        <span className="ltr">© {new Date().getFullYear()} Danova Talent and Training</span>
         <span className="flex flex-wrap gap-x-5 gap-y-1">
           <a href="tel:+251910305150" className="ltr tabular-nums hover:text-navy">+251 910 305 150</a>
           <a href="mailto:danovatalent@gmail.com" className="hover:text-navy">danovatalent@gmail.com</a>

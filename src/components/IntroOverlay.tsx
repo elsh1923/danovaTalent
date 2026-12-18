@@ -63,7 +63,7 @@ export function IntroOverlay() {
               dir="ltr"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 0.6 }}
             >
-              Talent and Training PLC
+              Talent and Training
             </motion.span>
           </motion.div>
           <button

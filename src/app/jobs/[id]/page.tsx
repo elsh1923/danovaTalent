@@ -35,7 +35,7 @@ async function load(id: string) {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { job } = await load((await params).id);
   return job
-    ? { title: `${job.title.en} | Danova Talent`, description: `${job.title.en} · ${job.location.en} · ${job.contract.en}. Apply through Danova Talent and Training PLC.` }
+    ? { title: `${job.title.en} | Danova Talent`, description: `${job.title.en} · ${job.location.en} · ${job.contract.en}. Apply through Danova Talent and Training.` }
     : { title: "Job not found | Danova Talent", robots: { index: false } };
 }
 

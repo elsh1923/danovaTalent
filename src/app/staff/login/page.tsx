@@ -14,7 +14,7 @@ export default function StaffLoginPage() {
           <BrandMark tone="dark" size={44} />
           <span>
             <span className="wordmark block font-display text-xl font-bold !text-white">DANOVA</span>
-            <span className="block text-[0.625rem] font-bold uppercase tracking-[0.2em] text-gold-300">Talent &amp; Training PLC</span>
+            <span className="block text-[0.625rem] font-bold uppercase tracking-[0.2em] text-gold-300">Talent &amp; Training</span>
           </span>
         </div>
         <div className="mt-auto max-w-md">

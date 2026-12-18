@@ -100,7 +100,6 @@ export function Footer() {
             <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="tx flex min-h-[32px] items-center gap-1.5 hover:text-gold-300">
               <Phone size={14} strokeWidth={SW} aria-hidden className="text-gold-300" /><span className="tnum ltr">{company.phone}</span>
             </a>
-            <span className="tnum">{t(utility.tin)}: <span className="ltr">{company.tin}</span></span>
           </div>
           <nav aria-label="Portals" className="flex flex-wrap items-center gap-x-5">
             {utility.portals.map((p) => (
@@ -115,7 +114,7 @@ export function Footer() {
           <p className="max-w-none">{t(footer.copyright)}</p>
           <a href="#credentials" className="group/reg tnum ltr flex flex-wrap items-center gap-2 text-slate-300" aria-label="Registration details">
             <ShieldCheck size={15} strokeWidth={1.5} aria-hidden className="text-gold-300" />
-            {[["TIN", company.tin], ["VAT", company.vat], ["REG", "MT/AA/2/0065889/2019"]].map(([k, v]) => (
+            {[["REG", "MT/AA/2/0065889/2019"]].map(([k, v]) => (
               <span key={k} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 transition-colors duration-300 group-hover/reg:border-gold/40">
                 <span className="text-[0.625rem] font-bold tracking-[0.14em] text-gold-300">{k}</span>{v}
               </span>

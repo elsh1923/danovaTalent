@@ -10,7 +10,7 @@ const ethiopic = Noto_Sans_Ethiopic({ subsets: ["ethiopic"], preload: false, var
 const arabic = Noto_Sans_Arabic({ subsets: ["arabic"], preload: false, variable: "--font-arabic", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Danova Talent and Training PLC | Recruit. Train. Deploy.",
+  title: "Danova Talent and Training | Recruit. Train. Deploy.",
   description: "Licensed Ethiopian recruitment, TVET and pre-departure training, HR software and consultancy. Verified careers abroad and at home, and vetted talent for employers.",
 };
 

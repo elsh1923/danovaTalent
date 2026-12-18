@@ -103,7 +103,7 @@ export function Credentials() {
                 <div className="relative flex items-start justify-between gap-6">
                   <div className="min-w-0">
                     <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-gold-600">{t(credentials.register)}</p>
-                    <p className="mt-2 font-display text-xl font-bold leading-tight text-navy md:text-2xl">Danova Talent and Training PLC</p>
+                    <p className="mt-2 font-display text-xl font-bold leading-tight text-navy md:text-2xl">Danova Talent and Training</p>
                     <p className="mt-1.5 text-sm text-slate-600">{t(credentials.registered)}</p>
                   </div>
                   <Seal className="hidden w-[104px] shrink-0 sm:block" />
@@ -196,7 +196,7 @@ function Rosette({ className = "" }: { className?: string }) {
 
 /** The company's own seal: brand mark ringed by slowly turning lettering (stops for reduced motion). */
 function Seal({ className = "" }: { className?: string }) {
-  const ring = "LICENSED & VERIFIED • TALENT & TRAINING PLC • ";
+  const ring = "LICENSED & VERIFIED • TALENT & TRAINING • ";
   return (
     <div className={`relative aspect-square ${className}`} aria-hidden>
       <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full animate-[spin_40s_linear_infinite] motion-reduce:animate-none">
