@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { ArrowRight, Check, ChevronDown, Menu, X } from "lucide-react";
-import { company, cta, findJobsMenu, nav, utility, type Lang, type NavItem } from "@/data/homepage";
+import { company, cta, nav, utility, type Lang, type NavItem } from "@/data/homepage";
 import { industries } from "@/data/sections";
 import { EASE } from "@/lib/motion";
 import { useLang } from "./LanguageProvider";
@@ -40,11 +41,10 @@ const menu: NavItem[] = nav.map((it) =>
 const openIndustry = (industry?: string) => {
   if (industry) window.dispatchEvent(new CustomEvent("danova:industry", { detail: { industry, destination: "all", q: "" } }));
 };
-const openCvPicker = () => document.querySelector<HTMLInputElement>("#hero-cv")?.click();
 
 export function Navbar() {
   const { lang, dir, setLang, t } = useLang();
-  const { stop, start, scrollTo } = useSmoothScroll();
+  const { stop, start } = useSmoothScroll();
   const [open, setOpen] = useState<string | null>(null);
   const [drawer, setDrawer] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -176,19 +176,9 @@ export function Navbar() {
 
           {/* Actions */}
           <div className="flex shrink-0 items-center gap-2.5">
-            {/* Find Jobs ▾ */}
-            <div className="relative hidden sm:block" onMouseEnter={() => enter("jobs")} onMouseLeave={() => leave("jobs")} onBlur={blurClose("jobs")}>
-              <button type="button" aria-expanded={open === "jobs"} aria-haspopup="true" onClick={() => toggle("jobs")} className={chip}>
-                {t(cta.findJobs)}
-                <ChevronDown size={16} strokeWidth={2.25} aria-hidden className={`transition-transform duration-300 ${open === "jobs" ? "rotate-180" : ""}`} />
-              </button>
-              <Panel show={open === "jobs"} width="w-[240px]" align="end">
-                <PanelLink href="#industries" dir={dir} onClick={() => setOpen(null)}>{t(findJobsMenu.search)}</PanelLink>
-                <PanelLink href="#main" dir={dir} onClick={(e) => { e.preventDefault(); setOpen(null); scrollTo(0); window.setTimeout(openCvPicker, 400); }}>{t(findJobsMenu.upload)}</PanelLink>
-                <PanelLink href="#academy" dir={dir} onClick={() => setOpen(null)}>{t(findJobsMenu.courses)}</PanelLink>
-                <PanelLink href="/account" dir={dir} onClick={() => setOpen(null)}>{t(findJobsMenu.login)}</PanelLink>
-              </Panel>
-            </div>
+            <Link href="/register" className={`${chip} hidden sm:inline-flex`}>
+              {t(cta.findJobs)}
+            </Link>
 
             <a href="#hire" className="btn btn-gold btn-press hidden min-h-[44px] rounded-[10px] px-5 md:inline-flex">{t(cta.hireTalent)}</a>
 
@@ -296,7 +286,7 @@ export function Navbar() {
                   </motion.ul>
 
                   <motion.div className="mt-6 flex flex-col gap-3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, duration: 0.5, ease: EASE }}>
-                    <a href="#industries" onClick={() => setDrawer(false)} className="btn btn-navy btn-press">{t(cta.findJobs)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span></a>
+                    <Link href="/register" onClick={() => setDrawer(false)} className="btn btn-navy btn-press">{t(cta.findJobs)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span></Link>
                     <a href="#hire" onClick={() => setDrawer(false)} className="btn btn-gold btn-press">{t(cta.hireTalent)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span></a>
                   </motion.div>
 

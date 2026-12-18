@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BriefcaseBusiness, ExternalLink, FileUser, Inbox } from "lucide-react";
+import { BriefcaseBusiness, ExternalLink, FileUser, Inbox, UserCheck } from "lucide-react";
 
 const ITEMS = [
   { href: "/staff/requests", label: "Employer requests", icon: Inbox },
   { href: "/staff/applications", label: "Job applications", icon: FileUser },
+  { href: "/staff/candidates", label: "Candidates", icon: UserCheck },
   { href: "/staff/vacancies", label: "Vacancies", icon: BriefcaseBusiness },
 ];
 

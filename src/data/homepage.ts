@@ -17,9 +17,9 @@ export const company = {
 
 export const utility = {
   portals: [
-    { label: { en: "Candidate Login", am: "የእጩ መግቢያ" } satisfies L, href: "#" },
-    { label: { en: "Employer / Partner Login", am: "የአሠሪ / አጋር መግቢያ" } satisfies L, href: "#" },
-    { label: { en: "LMS Student Portal", am: "የተማሪ (LMS) መግቢያ" } satisfies L, href: "#" },
+    { label: { en: "Candidate Login", am: "የእጩ መግቢያ" } satisfies L, href: "/account" },
+    { label: { en: "Employer / Partner Login", am: "የአሠሪ / አጋር መግቢያ" } satisfies L, href: "#hire" },
+    { label: { en: "LMS Student Portal", am: "የተማሪ (LMS) መግቢያ" } satisfies L, href: "#academy" },
   ],
   language: { en: "Language", am: "ቋንቋ" } satisfies L,
 };
@@ -44,14 +44,6 @@ export const nav: NavItem[] = [
   ] },
   { key: "academy", label: { en: "Training Academy", am: "የሥልጠና አካዳሚ" }, href: "#academy" },
 ];
-
-/** Find Jobs dropdown in the header */
-export const findJobsMenu = {
-  search: { en: "Search Jobs", am: "ሥራ ፈልግ" } satisfies L,
-  upload: { en: "Upload CV", am: "ሲቪ ይጫኑ" } satisfies L,
-  courses: { en: "Search Courses", am: "ሥልጠና ፈልግ" } satisfies L,
-  login: { en: "Candidate Login", am: "የእጩ መግቢያ" } satisfies L,
-};
 
 export const cta = {
   tagline: { en: "Talent & Training", am: "Talent & Training" } satisfies L,

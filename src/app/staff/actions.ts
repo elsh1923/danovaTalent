@@ -45,6 +45,22 @@ export async function updateRequest(_: FormState, form: FormData): Promise<FormS
   return { ok: "Saved." };
 }
 
+/* ───────── candidate registrations ───────── */
+
+export async function updateCandidate(_: FormState, form: FormData): Promise<FormState> {
+  const id = text(form, "id", 64);
+  const status = text(form, "status", 20);
+  const staff_notes = orNull(text(form, "staff_notes", 4000));
+  if (!LEAD_STATUSES.some((s) => s.key === status)) return { error: "Choose a valid status." };
+  const supabase = await createClient();
+  const { error, count } = await supabase.from("candidate_registrations").update({ status, staff_notes }, { count: "exact" }).eq("id", id);
+  if (error) return { error: "Could not save. " + error.message };
+  if (!count) return { error: "Not saved: your account may not have staff access." };
+  revalidatePath("/staff/candidates");
+  revalidatePath(`/staff/candidates/${id}`);
+  return { ok: "Saved." };
+}
+
 /* ───────── job applications ───────── */
 
 export async function updateApplication(_: FormState, form: FormData): Promise<FormState> {

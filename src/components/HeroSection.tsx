@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState, type DragEvent, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, Check, ChevronDown, MapPin, Search, ShieldCheck, BadgeCheck, BriefcaseBusiness, GraduationCap, LayoutGrid, FileCheck2, Upload, ConciergeBell, HeartPulse, HardHat, Laptop, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, MapPin, Search, ShieldCheck, BadgeCheck, BriefcaseBusiness, GraduationCap, LayoutGrid, ConciergeBell, HeartPulse, HardHat, Laptop, type LucideIcon } from "lucide-react";
 import { cta } from "@/data/homepage";
 import { academy, destinations, hero, industries, ui, type DestinationKey, type IndustryKey, type ProgrammeKey } from "@/data/sections";
 import { EASE, useMedia, BP } from "@/lib/motion";
@@ -36,17 +37,6 @@ export function HeroSection() {
   const [sector, setSector] = useState<IndustryKey | "all">("all");
   const [destination, setDestination] = useState<DestinationKey>("all");
   const [programme, setProgramme] = useState<ProgrammeKey | "all">("all");
-  const [cv, setCv] = useState<string | null>(null);
-  const [dragging, setDragging] = useState(false);
-  const cvInput = useRef<HTMLInputElement>(null);
-  function onDrop(e: DragEvent<HTMLLabelElement>) {
-    e.preventDefault();
-    setDragging(false);
-    const file = e.dataTransfer.files?.[0];
-    if (!file || !/\.(pdf|docx?)$/i.test(file.name)) return;
-    if (cvInput.current) cvInput.current.files = e.dataTransfer.files;
-    setCv(file.name);
-  }
   const c = hero.content[intent];
 
   // Subtle depth: the copy column drifts slower than the page on desktop
@@ -133,9 +123,9 @@ export function HeroSection() {
           </div>
 
           <motion.div className="mt-2 flex flex-wrap gap-3" {...rise(T.ctas, 14)}>
-            <a href="#industries" className="btn btn-gold btn-press btn-arrow group/b">
+            <Link href="/register" className="btn btn-gold btn-press btn-arrow group/b">
               {t(cta.findJobs)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span>
-</a>
+            </Link>
             <a href="#hire" className="btn btn-navy btn-press group/b">
               {t(cta.hireTalent)} <span className="btn-badge" aria-hidden><ArrowRight size={16} strokeWidth={2} /></span>
 </a>
@@ -211,7 +201,7 @@ export function HeroSection() {
             </form>
           </motion.div>
 
-          {/* Popular sectors + CV upload */}
+          {/* Popular sectors */}
           <motion.div className="mt-6 flex flex-col gap-4" {...rise(T.dock + 0.15, 10)}>
             <div className="flex flex-wrap items-center gap-2">
               <span className="me-1 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-slate-500">{t(hero.popular)}</span>
@@ -242,27 +232,6 @@ export function HeroSection() {
                 })}
               </ul>
             </div>
-
-            <label
-              onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-              onDragLeave={() => setDragging(false)}
-              onDrop={onDrop}
-              className={`group/u relative inline-flex min-h-[64px] w-full cursor-pointer items-center gap-3.5 self-start rounded-2xl border border-dashed py-2.5 ps-2.5 pe-4 transition-[background-color,border-color,box-shadow] duration-300 sm:w-auto sm:min-w-[340px] focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-gold ${
-                dragging ? "border-gold bg-gold/15 shadow-[0_0_0_4px_rgba(201,151,43,0.15)]" : cv ? "border-gold/70 border-solid bg-[#FFFBF0]" : "border-gold/60 bg-[#FFFBF0]/80 hover:border-gold hover:bg-[#FFF7E3]"
-              }`}
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#b07f22,#c9972b_45%,#e6bd62)] text-navy shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_6px_14px_-8px_rgba(201,151,43,0.9)]">
-                {cv ? <FileCheck2 size={20} strokeWidth={1.75} aria-hidden /> : <Upload size={19} strokeWidth={1.75} aria-hidden />}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block max-w-[26ch] truncate text-sm font-bold text-navy">{cv ?? t(hero.upload)}</span>
-                <span className="block text-xs text-slate-500">{cv ? t(ui.selected) : t(hero.uploadHint)}</span>
-              </span>
-              <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/60 text-gold-600 transition-colors duration-300 group-hover/u:border-gold group-hover/u:bg-gold group-hover/u:text-navy">
-                {cv ? <Check size={15} strokeWidth={2.25} /> : <ArrowRight size={15} strokeWidth={2} />}
-              </span>
-              <input ref={cvInput} id="hero-cv" type="file" accept=".pdf,.doc,.docx" className="sr-only" onChange={(e) => setCv(e.target.files?.[0]?.name ?? null)} />
-            </label>
           </motion.div>
         </motion.div>
 

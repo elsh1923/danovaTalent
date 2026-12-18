@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { ArrowRight, Briefcase, MapPin, RotateCw, SearchX } from "lucide-react";
 import { destinations, industries, type DestinationKey, type IndustryKey } from "@/data/sections";
@@ -241,9 +242,9 @@ export function IndustryExplorer() {
                         <p className="font-semibold text-navy">{t(industries.empty)}</p>
                         <p className="mt-1 text-sm text-slate-600">{t(industries.emptyHint)}</p>
                       </div>
-                      <a href="#main" onClick={(e) => { e.preventDefault(); document.querySelector<HTMLInputElement>("label input[type=file]")?.click(); }} className="btn btn-gold btn-press group/b shrink-0">
+                      <Link href={`/register?${new URLSearchParams({ sector: industry, ...(destination !== "all" ? { destination } : {}) })}`} className="btn btn-gold btn-press group/b shrink-0">
                         {t(industries.register)} <ArrowRight size={16} strokeWidth={SW} aria-hidden className="transition-transform duration-300 group-hover/b:translate-x-1" />
-                      </a>
+                      </Link>
                     </motion.div>
                   )}
                 </AnimatePresence>

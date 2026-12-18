@@ -60,6 +60,7 @@ export const formatDate = (iso: string | null) => (iso ? fmtDay.format(new Date(
 
 /** Same reference the employer saw on the success screen. */
 export const requestRef = (id: string) => `DNV-${id.slice(0, 8).toUpperCase()}`;
+export const candidateRef = (id: string) => `REG-${id.slice(0, 8).toUpperCase()}`;
 
 export const industryLabel = (k: string | null) => INDUSTRY_OPTIONS.find((o) => o.key === k)?.label ?? "—";
 export const destinationLabel = (k: string | null) => DESTINATION_OPTIONS.find((o) => o.key === k)?.label ?? "—";
