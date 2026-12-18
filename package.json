@@ -2,11 +2,19 @@
   "name": "danova-talent-web",
   "version": "1.0.0",
   "private": true,
+  "description": "Website for Danova Talent and Training PLC: recruitment, training and employer services (English, Amharic, Arabic).",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:link": "node scripts/supabase-link.mjs",
+    "db:new": "supabase migration new",
+    "db:status": "supabase migration list --remote",
+    "db:push": "supabase db push --remote"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -27,6 +35,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "supabase": "^3.6.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.6.0"
   }

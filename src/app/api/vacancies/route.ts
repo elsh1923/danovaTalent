@@ -15,6 +15,7 @@ interface Row {
   location_en: string; location_am: string; location_ar: string | null;
   contract_en: string; contract_am: string; contract_ar: string | null;
   apply_url: string | null;
+  closes_on: string | null;
 }
 
 const toVacancy = (r: Row): Vacancy => ({
@@ -24,7 +25,7 @@ const toVacancy = (r: Row): Vacancy => ({
   destination: r.destination,
   location: { en: r.location_en, am: r.location_am, ar: r.location_ar ?? undefined },
   contract: { en: r.contract_en, am: r.contract_am, ar: r.contract_ar ?? undefined },
-  href: r.apply_url || "#contact",
+  href: `/jobs/${r.id}`,
 });
 
 /** Published vacancies only (enforced by Row Level Security). Never invents listings. */
@@ -40,7 +41,7 @@ export async function GET(req: Request) {
   const supabase = await createClient();
   let query = supabase
     .from("vacancies")
-    .select("id,title_en,title_am,title_ar,industry,destination,location_en,location_am,location_ar,contract_en,contract_am,contract_ar,apply_url")
+    .select("id,title_en,title_am,title_ar,industry,destination,location_en,location_am,location_ar,contract_en,contract_am,contract_ar,apply_url,closes_on")
     .eq("status", "published")
     .order("published_at", { ascending: false, nullsFirst: false })
     .limit(50);
@@ -56,5 +57,8 @@ export async function GET(req: Request) {
     console.error("[vacancies]", error.code, error.message);
     return NextResponse.json({ error: "unavailable" }, { status: 502 });
   }
-  return NextResponse.json({ results: (data as Row[]).map(toVacancy) });
+  // hide vacancies whose closing date has passed (dates are Addis Ababa calendar days)
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Addis_Ababa" }).format(new Date());
+  const open = (data as Row[]).filter((r) => !r.closes_on || r.closes_on >= today);
+  return NextResponse.json({ results: open.map(toVacancy) });
 }

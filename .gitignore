@@ -1,11 +1,30 @@
+# dependencies
 node_modules
+
+# Next.js build output and generated types
 .next
+out
 next-env.d.ts
 
-# secrets (Supabase keys etc.)
+# secrets: Supabase keys etc. (see .env.example for the variables needed)
 .env
 .env*.local
 
-# build cache and local editor settings
+# TypeScript build cache
 tsconfig.tsbuildinfo
+
+# logs
+*.log
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local Claude Code settings
 .claude/
+
+# Vercel CLI link
+.vercel

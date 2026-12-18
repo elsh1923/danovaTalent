@@ -1,0 +1,11 @@
+# Normalise line endings so Windows and Mac/Linux contributors see clean diffs
+* text=auto
+
+# Binary assets: never touch
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff2 binary

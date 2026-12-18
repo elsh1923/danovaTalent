@@ -186,7 +186,7 @@ export function Navbar() {
                 <PanelLink href="#industries" dir={dir} onClick={() => setOpen(null)}>{t(findJobsMenu.search)}</PanelLink>
                 <PanelLink href="#main" dir={dir} onClick={(e) => { e.preventDefault(); setOpen(null); scrollTo(0); window.setTimeout(openCvPicker, 400); }}>{t(findJobsMenu.upload)}</PanelLink>
                 <PanelLink href="#academy" dir={dir} onClick={() => setOpen(null)}>{t(findJobsMenu.courses)}</PanelLink>
-                <PanelLink href="#" dir={dir} onClick={() => setOpen(null)}>{t(findJobsMenu.login)}</PanelLink>
+                <PanelLink href="/account" dir={dir} onClick={() => setOpen(null)}>{t(findJobsMenu.login)}</PanelLink>
               </Panel>
             </div>
 
